@@ -1,0 +1,117 @@
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.eyebrow {
+  font-size: var(--text-sm);
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.title {
+  font-size: var(--text-xl);
+  line-height: 1.1;
+}
+
+.headerActions,
+.cardActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+/* A pill-shaped link that matches the Add buttons */
+.headerLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--calendar-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.headerLink:hover {
+  background: var(--surface-soft);
+}
+
+.todayGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-6);
+}
+/* Undo the stacked-list spacing inside the grid */
+.todayGrid > * {
+  margin-top: 0 !important;
+}
+
+/* The nine section cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: var(--space-5) var(--space-4);
+  }
+  .todayGrid,
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.footer {
+  margin-top: var(--space-6);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.notice {
+  max-width: 520px;
+  margin: var(--space-6) auto;
+  padding: var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--butter-bg);
+  color: var(--butter-ink);
+}
+
+/* "‹ Home" on the calendar page */
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--calendar-ink);
+  text-decoration: none;
+}
+.backLink:hover {
+  text-decoration: underline;
+}

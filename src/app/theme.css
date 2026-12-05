@@ -1,0 +1,76 @@
+/* All colors, fonts, sizes and spacing live here.
+   Bright white, serif type, pastel accents. Screens use these variables
+   instead of raw values. */
+
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-soft: #f8f8fb;
+  --border: #ececf2;
+  --text: #22232b;
+  --text-muted: #6c6e7a;
+  --danger: #c0392b;
+  --focus: #8fb8ff;
+  --shadow: 0 1px 2px rgba(30, 30, 60, 0.04), 0 4px 16px rgba(30, 30, 60, 0.05);
+
+  /* Pastel pairs: a light fill and a deeper ink that reads on it.
+     Categories pick one of these by name in src/config/lifely.ts, and the
+     page turns that into --<category id>-bg and --<category id>-ink. */
+  --lavender-bg: #ece8ff;
+  --lavender-ink: #4c3fa3;
+  --mint-bg: #dcf5e6;
+  --mint-ink: #1f6b45;
+  --rose-bg: #ffe2ec;
+  --rose-ink: #9b2c58;
+  --butter-bg: #fff3c4;
+  --butter-ink: #7a5a00;
+  --peach-bg: #ffe5d3;
+  --peach-ink: #9a4914;
+  --sky-bg: #dbeeff;
+  --sky-ink: #1e5a96;
+  --lilac-bg: #f3e2ff;
+  --lilac-ink: #6e2f96;
+  --aqua-bg: #d6f5f1;
+  --aqua-ink: #16675e;
+  --coral-bg: #ffe0de;
+  --coral-ink: #a52a24;
+
+  /* The Calendar is built in, so its colors are set here */
+  --calendar-bg: var(--lavender-bg);
+  --calendar-ink: var(--lavender-ink);
+
+  /* Calendar: holidays in red, and soft tints that shade whole days */
+  --holiday-bg: #ffd3d3;
+  --holiday-ink: #b3141c;
+  --holiday-tint: #fff1f1;
+  --travel-tint: #e6f2ff;
+
+  /* Priority pills */
+  --high-bg: #ffd9d5;
+  --high-ink: #a3271b;
+  --medium-bg: #fff0bf;
+  --medium-ink: #7a5600;
+  --low-bg: #e2ecf8;
+  --low-ink: #3c5a7b;
+
+  /* Fonts are loaded in layout.tsx */
+  --font-text: var(--font-source-serif), Georgia, serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1.02rem;
+  --text-lg: 1.25rem;
+  --text-xl: 2.2rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 40px;
+
+  --radius-card: 18px;
+  --radius-control: 12px;
+  --radius-pill: 999px;
+}

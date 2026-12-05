@@ -1,0 +1,190 @@
+.grid {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.row {
+  display: grid;
+  border-bottom: 1px solid var(--border);
+}
+
+.dayHead,
+.dayHeadToday {
+  min-height: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-left: 1px solid var(--border);
+  background: var(--surface);
+  font: inherit;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.dayHead:hover,
+.dayHeadToday:hover {
+  background: var(--surface-soft);
+}
+.dayName {
+  font-size: var(--text-xs);
+}
+.dayNum {
+  font-size: var(--text-lg);
+  color: var(--text);
+}
+.dayHeadToday .dayNum {
+  color: var(--calendar-ink);
+  background: var(--calendar-bg);
+  border-radius: var(--radius-pill);
+  min-width: 34px;
+  text-align: center;
+}
+
+.allDayRow {
+  background: var(--surface-soft);
+}
+.allDayLabel {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  padding: var(--space-2) var(--space-1);
+  text-align: right;
+}
+.allDayCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px;
+  border-left: 1px solid var(--border);
+  min-width: 0;
+}
+.allDayEvent {
+  min-height: 28px;
+  padding: 0 var(--space-2);
+  border: none;
+  border-radius: 6px;
+  font: inherit;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.body {
+  display: grid;
+  position: relative;
+}
+
+.hours {
+  position: relative;
+}
+.hour {
+  position: absolute;
+  right: var(--space-2);
+  transform: translateY(-50%);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.hour:first-child {
+  transform: none;
+}
+
+/* Each day column draws a faint line on every hour. */
+.column,
+.columnToday {
+  position: relative;
+  border-left: 1px solid var(--border);
+  background-image: linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  min-width: 0;
+}
+.columnToday {
+  background-color: var(--surface-soft);
+}
+
+/* A line across today at the current time */
+.now {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--danger);
+  z-index: 2;
+  pointer-events: none;
+}
+.now::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--danger);
+}
+
+.event {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 2px var(--space-2);
+  border: 1px solid var(--surface);
+  border-radius: 6px;
+  font: inherit;
+  font-size: var(--text-xs);
+  text-align: left;
+  overflow: hidden;
+  cursor: pointer;
+  z-index: 1;
+}
+.event:hover {
+  filter: brightness(0.97);
+}
+.eventTitle {
+  font-weight: 600;
+  line-height: 1.25;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.eventTime {
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
+/* On a phone the week's columns are narrow: tighter labels and blocks. */
+@media (max-width: 640px) {
+  .event {
+    padding: 2px 3px;
+  }
+  .eventTime {
+    display: none;
+  }
+  .eventTitle {
+    white-space: nowrap;
+    text-overflow: clip;
+  }
+  .allDayEvent {
+    padding: 0 3px;
+  }
+}
+
+/* Shaded days: away on a trip (blue) and holidays (red). Last, so they win. */
+.away {
+  background-color: var(--travel-tint);
+}
+.holiday {
+  background-color: var(--holiday-tint);
+}
+.dayHead.holiday .dayName,
+.dayHeadToday.holiday .dayName {
+  color: var(--holiday-ink);
+  font-weight: 600;
+}

@@ -1,0 +1,25 @@
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+}
+
+.chip,
+.chipOn {
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  cursor: pointer;
+}
+.chip:hover {
+  background: var(--surface-soft);
+}
+.chipOn {
+  background: var(--chip-bg);
+  border-color: var(--chip-bg);
+  color: var(--chip-ink);
+  font-weight: 600;
+}

@@ -6,7 +6,9 @@ let the connection see it.
 
 Your Notion key is a password. Keep it out of chats and messages, including
 with Claude and Instinct. It only goes in the `.env.local` file on your
-computer and in Vercel's settings. If it ever ends up somewhere it
+computer and in Vercel's settings. While you set up, it's fine to keep it
+in a private note on your own computer, since you'll paste it twice (here
+and in Vercel). Delete the note once Vercel works. If it ever ends up somewhere it
 shouldn't, make a new one in Notion and replace it everywhere.
 
 ## 1. Make a connection for Lifely
@@ -19,7 +21,7 @@ shouldn't, make a new one in Notion and replace it everywhere.
 4. If it asks for capabilities, make sure **Read content**,
    **Update content** and **Insert content** are on. Save.
 5. Find the connection's secret (it starts with `ntn_`). **Show**, then
-   **Copy**.
+   **Copy**, and paste it into a private note on your computer for now.
 
 Notion renames these screens from time to time. If yours look different,
 the thing you want is a connection that gives you a secret key.

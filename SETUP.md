@@ -252,10 +252,12 @@ Walk them through `docs/notion-setup.md`. In short:
 1. They make a Notion **connection** (Developer connection, called
    `Lifely`) at https://www.notion.so/profile/integrations and copy its
    secret key (it starts with `ntn_`).
-2. Suggest they paste the key into a private note on their own computer
-   for now (Notes, Notepad), because they'll need it twice: once on their
-   computer now, and once in Vercel in Step 6. Remind them to delete the
-   note once Step 6 is done, and never to paste it into this chat.
+2. **Always tell them this, in the same message where they copy the key,
+   even if they seem to know already:** "Paste this key into a private
+   note on your computer (Notes on a Mac, Notepad on Windows) and keep it
+   there for now. You'll need it again when we put Lifely online in
+   Vercel. Don't paste it here in the chat. We'll delete the note at the
+   end." Wait for them to say they've saved it before moving on.
 3. They save it on their computer, in their own terminal in the Lifely
    folder:
    ```
@@ -291,7 +293,10 @@ Walk them through `docs/vercel-setup.md`. In short:
    time (Name on the left, Value on the right). Go through them in this
    order, one message each for beginners:
 
-   1. `NOTION_TOKEN`: the Notion key from their note.
+   1. `NOTION_TOKEN`: the Notion key from their note. If they didn't
+      keep it, they can copy it again: Notion's connections page
+      (https://www.notion.so/profile/integrations), click **Lifely**, then
+      **Show** and **Copy** next to the secret.
    2. `NOTION_DATA_SOURCE_ID`: from `.env.local`. It isn't secret; read
       it to them.
    3. `DASHBOARD_PASSWORD`: a password they make up, which they'll type to
